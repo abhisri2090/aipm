@@ -24,11 +24,13 @@ describe(PATH, () => {
     expect(hrefs).toContain("https://cursor.com/docs/skills");
   });
 
-  it("keeps on-page title/h1 and uses shorter SERP meta overrides", () => {
-    expect(guide.metaTitle).toBe("Where Are Claude Skills Stored? Mac & Windows Paths");
-    expect(`${guide.metaTitle} | AIPM`.length).toBeLessThan(60);
-    expect(guide.metaDescription.length).toBeLessThanOrEqual(155);
+  it("uses the pre-#108 title and description for metadata (no overrides)", () => {
+    expect(guide.metaTitle).toBeUndefined();
+    expect(guide.metaDescription).toBeUndefined();
     expect(guide.title).toBe("Where Are Claude Skills Stored? Folder Paths (2026)");
+    expect(guide.description).toBe(
+      "Official docs list every Claude skills folder. This page is the short map, plus how AIPM installs into .claude/skills for Claude Code.",
+    );
     expect(guide.h1).toBe("Where are Claude skills stored?");
   });
 
